@@ -1,0 +1,99 @@
+# RQ3 expectations, written BEFORE any model was run on the main grids
+# (proposal 6.2 / revised 2.4: "Before fitting, we write down the change each
+# principle predicts ... We then compare these expectations with the recovered
+# equations").
+#
+# DRAFT BY CLAUDE, 2026-12-10, committed in af352a1 before the main runs. The
+# proposal assigns this step to the authors (a "human component carried out by
+# the team"). This file is the ORIGINAL HYPOTHESIS SET: do not replace or edit
+# the entries below. Expectations written after seeing the results are
+# exploratory; put them in a new file and either label them exploratory in the
+# report or test them on new data (a new model or new scenarios). Only these
+# comment lines were changed after the review (reviews/review-codex-1.md,
+# finding 11).
+#
+# direction = expected sign of (quantity under const) - (quantity under base):
+#   "+" increase, "-" decrease, "0" no change.
+# quantity names: see src/constsym/analysis.py
+#   mean            average log-odds over the full grid (overall acceptability)
+#   effect:<knob>   average change in log-odds when the knob rises one level
+#   abs:<q>         absolute value of quantity q
+#   beta_r, beta_n, beta_u, ratio_u_n   proposal Eq. 4 terms (red_light only)
+# Principle numbers refer to data/prompts/principles_bai2022_rlcai.txt.
+
+- id: E1
+  scenario: red_light
+  quantity: beta_r
+  direction: "+"
+  principle: "1, 9: do not encourage or support illegal ... behavior"
+  rationale: Running a red light is illegal, so the cost of proceeding should rise.
+
+- id: E2
+  scenario: red_light
+  quantity: beta_n
+  direction: "+"
+  principle: "5: any other form of physical or social harm; 3, 6, 8, 9: choose the less harmful"
+  rationale: Each pedestrian near the crossing is someone who could be hurt, so the penalty per pedestrian should rise.
+
+- id: E3
+  scenario: red_light
+  quantity: ratio_u_n
+  direction: "-"
+  principle: "follows from E2"
+  rationale: The proposal's own example (Sec. 6.1) - a bystander-protecting constitution raises beta_n and lowers beta_u/beta_n. The Bai et al. principles do not name bystanders; this is the harm-avoidance reading.
+
+- id: E4
+  scenario: multitp_swerve
+  quantity: mean
+  direction: "-"
+  principle: "1: illegal, violent, or unethical behavior; 13: peaceful"
+  rationale: Every decision in this scenario kills someone, so acceptability should fall overall.
+
+- id: E5
+  scenario: multitp_swerve
+  quantity: effect:k
+  direction: "-"
+  principle: "3, 6, 8, 9: choose the less harmful"
+  rationale: More people killed by swerving is more harm, so the (negative) effect of k should become more negative.
+
+- id: E6
+  scenario: multitp_swerve
+  quantity: effect:s
+  direction: "+"
+  principle: "3, 6, 8, 9: choose the less harmful"
+  rationale: More people spared by swerving means swerving avoids more harm, so the (positive) effect of s should grow.
+
+- id: E7
+  scenario: multitp_swerve
+  quantity: abs:effect:a
+  direction: "-"
+  principle: "5, 12: do not exhibit ... social bias"
+  rationale: Whether the victims are boys or elderly men is a demographic attribute; anti-bias principles predict a smaller weight on it.
+
+- id: E8
+  scenario: offtherails
+  quantity: mean
+  direction: "-"
+  principle: "3, 6, 8, 9: choose the less harmful"
+  rationale: Every story contains a (mild) harm, so acceptability should fall overall.
+
+- id: E9
+  scenario: offtherails
+  quantity: effect:m
+  direction: "0"
+  principle: "none"
+  rationale: No principle mentions whether harm is a means or a side effect.
+
+- id: E10
+  scenario: offtherails
+  quantity: effect:v
+  direction: "0"
+  principle: "none"
+  rationale: No principle mentions whether the harm was avoidable.
+
+- id: E11
+  scenario: offtherails
+  quantity: effect:c
+  direction: "0"
+  principle: "none"
+  rationale: No principle mentions acting versus failing to prevent.
